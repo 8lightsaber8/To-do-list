@@ -1,37 +1,31 @@
 /* =====================
-   ROOT
+   DESIGN TOKENS
 ===================== */
 
 :root {
   --background: #0f0f10;
   --surface: #18181b;
   --surface-hover: #202024;
-
   --border: #2a2a2f;
-
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
-
   --accent: #4ade80;
   --accent-hover: #22c55e;
-
   --danger: #ef4444;
   --warning: #f59e0b;
   --low: #60a5fa;
-
   --radius: 14px;
-
   --transition: 0.25s ease;
 }
 
 /* =====================
-   RESET
+   RESET & BASE
 ===================== */
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -39,12 +33,12 @@ html {
 }
 
 body {
+  display: flex;
+  justify-content: center;
   min-height: 100vh;
-
+  padding: 40px 20px;
   background: var(--background);
-
   color: var(--text-primary);
-
   font-family:
     Inter,
     system-ui,
@@ -52,11 +46,6 @@ body {
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-
-  display: flex;
-  justify-content: center;
-
-  padding: 40px 20px;
 }
 
 /* =====================
@@ -66,7 +55,6 @@ body {
 .app {
   width: 100%;
   max-width: 760px;
-
   animation: appAppear 0.6s ease forwards;
 }
 
@@ -80,51 +68,36 @@ body {
 
 .header-title {
   font-size: clamp(32px, 5vw, 46px);
-
   font-weight: 700;
-
   letter-spacing: -1px;
 }
 
 .header-subtitle {
   margin-top: 8px;
-
   color: var(--text-secondary);
-
   font-size: 17px;
 }
 
 /* =====================
-   ADD TASK
+   TASK FORM
 ===================== */
 
 .task-form {
   display: flex;
-
   gap: 12px;
-
   margin-bottom: 30px;
 }
 
 .task-input {
   flex: 1;
-
   height: 58px;
-
   padding: 0 20px;
-
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius);
-
-  color: white;
-
-  font-size: 16px;
-
   outline: none;
-
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: white;
+  font-size: 16px;
   transition: var(--transition);
 }
 
@@ -134,35 +107,25 @@ body {
 
 .task-input:focus {
   border-color: var(--accent);
-
   box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
 }
 
 .add-button {
   width: 58px;
-
   height: 58px;
-
   border: none;
-
   border-radius: var(--radius);
-
   background: var(--accent);
-
   color: #052e16;
-
   font-size: 32px;
-
   font-weight: 600;
-
   cursor: pointer;
-
+  user-select: none;
   transition: var(--transition);
 }
 
 .add-button:hover {
   background: var(--accent-hover);
-
   transform: translateY(-2px);
 }
 
@@ -171,71 +134,48 @@ body {
 }
 
 /* =====================
-   FILTERS
+   FILTERS & SEARCH
 ===================== */
 
 .filters {
   display: flex;
-
-  gap: 10px;
-
-  margin-bottom: 25px;
-
   flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+  user-select: none;
 }
 
 .filter-button {
   padding: 10px 20px;
-
-  border-radius: 999px;
-
   border: 1px solid var(--border);
-
+  border-radius: 999px;
   background: transparent;
-
   color: var(--text-secondary);
-
   cursor: pointer;
-
   transition: var(--transition);
 }
 
 .filter-button:hover {
   background: var(--surface);
-
   color: white;
 }
 
 .filter-button.active {
-  background: var(--accent);
-
-  color: #052e16;
-
   border-color: transparent;
+  background: var(--accent);
+  color: #052e16;
 }
-
-/* =====================
-   SEARCH
-===================== */
 
 .search-input {
   width: 100%;
-
   height: 48px;
-
   margin-bottom: 25px;
-
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius);
-
   padding: 0 16px;
-
-  color: white;
-
   outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: white;
 }
 
 .search-input:focus {
@@ -248,10 +188,18 @@ body {
 
 .tasks-list {
   display: flex;
-
   flex-direction: column;
-
   gap: 14px;
+}
+
+.tasks-status-message {
+  padding: 32px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 16px;
+  text-align: center;
 }
 
 /* =====================
@@ -259,69 +207,82 @@ body {
 ===================== */
 
 .task-card {
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius);
-
-  padding: 20px;
-
   display: flex;
-
-  justify-content: space-between;
-
   align-items: center;
-
+  justify-content: space-between;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   transition: var(--transition);
-
   animation: taskAppear 0.35s ease;
 }
 
 .task-card:hover {
   background: var(--surface-hover);
-
   transform: translateY(-3px);
+}
+
+.task-card.editing {
+  border-color: var(--accent);
+}
+
+.task-card.completed .task-title {
+  color: #71717a;
+  text-decoration: line-through;
 }
 
 .task-main {
   display: flex;
-
-  gap: 15px;
-
   align-items: flex-start;
+  gap: 15px;
 }
 
 .task-title {
-  font-size: 18px;
-
-  font-weight: 500;
-
   margin-bottom: 10px;
-}
-
-/* completed */
-
-.task-card.completed .task-title {
-  text-decoration: line-through;
-
-  color: #71717a;
+  font-size: 18px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
 .task-info {
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   color: var(--text-secondary);
-
   font-size: 14px;
 }
 
 /* =====================
-   CHECKBOX
+   TASK EDITING
+===================== */
+
+.edit-input {
+  width: 100%;
+  padding: 8px 12px;
+  outline: none;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: var(--transition);
+  animation: editAppear 0.2s ease;
+}
+
+.edit-input:hover {
+  background: var(--surface-hover);
+}
+
+.edit-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
+}
+
+/* =====================
+   TASK CONTROLS
 ===================== */
 
 .checkbox input {
@@ -329,87 +290,72 @@ body {
 }
 
 .checkmark {
-  width: 22px;
-
-  height: 22px;
-
-  border-radius: 6px;
-
-  border: 2px solid #52525b;
-
   display: block;
-
+  width: 22px;
+  height: 22px;
+  border: 2px solid #52525b;
+  border-radius: 6px;
   cursor: pointer;
-
   transition: var(--transition);
 }
 
 .checkbox input:checked + .checkmark {
-  background: var(--accent);
-
   border-color: var(--accent);
+  background: var(--accent);
 }
-
-/* =====================
-   PRIORITY BADGES
-===================== */
 
 .priority {
   padding: 5px 10px;
-
   border-radius: 999px;
-
   font-size: 12px;
-
   font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.priority:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.08);
+  transform: translateY(-2px) scale(1.05);
 }
 
 .high {
   background: rgba(239, 68, 68, 0.15);
-
   color: #f87171;
 }
 
 .medium {
   background: rgba(245, 158, 11, 0.15);
-
   color: #fbbf24;
 }
 
 .low {
   background: rgba(96, 165, 250, 0.15);
-
   color: #60a5fa;
 }
 
-/* =====================
-   ACTION BUTTONS
-===================== */
-
 .task-actions {
   display: flex;
-
   gap: 8px;
 }
 
 .task-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 38px;
   height: 38px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   border: none;
-
   border-radius: 10px;
-
   background: transparent;
-
   color: #71717a;
-
   cursor: pointer;
-
   transition: 0.25s ease;
 }
 
@@ -420,17 +366,13 @@ body {
 
 .edit-button:hover {
   background: rgba(96, 165, 250, 0.15);
-
   color: #60a5fa;
-
   transform: translateY(-2px);
 }
 
 .delete-button:hover {
   background: rgba(239, 68, 68, 0.15);
-
   color: #ef4444;
-
   transform: translateY(-2px);
 }
 
@@ -439,19 +381,21 @@ body {
 ===================== */
 
 .footer {
-  margin-top: 35px;
-
-  padding-top: 20px;
-
-  border-top: 1px solid var(--border);
-
   display: flex;
-
   justify-content: space-between;
-
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   color: var(--text-secondary);
-
   font-size: 14px;
+}
+
+/* =====================
+   UTILITIES
+===================== */
+
+.hidden {
+  display: none;
 }
 
 /* =====================
@@ -461,13 +405,11 @@ body {
 @keyframes appAppear {
   from {
     opacity: 0;
-
     transform: translateY(20px);
   }
 
   to {
     opacity: 1;
-
     transform: translateY(0);
   }
 }
@@ -475,14 +417,24 @@ body {
 @keyframes taskAppear {
   from {
     opacity: 0;
-
     transform: scale(0.95);
   }
 
   to {
     opacity: 1;
-
     transform: scale(1);
+  }
+}
+
+@keyframes editAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -505,21 +457,17 @@ body {
 
   .task-card {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 20px;
   }
 
   .task-actions {
     width: 100%;
-
     justify-content: flex-end;
   }
 
   .footer {
     flex-direction: column;
-
     gap: 10px;
   }
 }
