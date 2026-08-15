@@ -69,7 +69,7 @@ To-Do-List/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/8lightsaber8/to-do-list.git
+git clone https://8lightsaber8.github.io/To-do-list/
 ```
 
 2. Open the project folder.
