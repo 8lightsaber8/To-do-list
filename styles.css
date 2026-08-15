@@ -451,6 +451,11 @@ body {
     flex-direction: column;
   }
 
+  .task-input {
+    min-height: 64px;
+    font-size: 16px;
+  }
+
   .add-button {
     width: 100%;
   }
